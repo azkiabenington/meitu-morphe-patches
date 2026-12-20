@@ -30,7 +30,7 @@ jobs:
           unzip -Z1 "$bundle" | grep -Fx 'app/azkia/meitu/CloneMeituPatchKt.class'
           unzip -p "$bundle" META-INF/MANIFEST.MF | tr -d '\r' | grep -Fx "Version: $version"
           echo "BUNDLE=$bundle" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: meitu-clone
           path: ${{ env.BUNDLE }}
@@ -42,7 +42,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: meitu-clone
       - name: Publish bundle
