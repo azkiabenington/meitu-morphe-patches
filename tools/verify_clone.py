@@ -11,9 +11,9 @@ ORIGINAL = "com.mt.mtxx.mtxx"
 CLONE = ORIGINAL + ".clone"
 
 
-def manifest(apk):
+def xml_elements(apk, path="AndroidManifest.xml"):
     dump = subprocess.run(
-        ["aapt2", "dump", "xmltree", "--file", "AndroidManifest.xml", str(apk)],
+        ["aapt2", "dump", "xmltree", "--file", path, str(apk)],
         check=True, capture_output=True, encoding="utf-8", errors="replace"
     )
     elements = []
@@ -65,6 +65,18 @@ def inspect_manifest(stock, patched):
     print("Verified 34 authorities, 9 custom permissions, launcher labels and all other manifest attributes")
 
 
+def inspect_authenticator(original, clone):
+    path = "r/D5r.xml"
+    stock = xml_elements(original, path)
+    require(len(stock) == 1 and stock[0][0] == "account-authenticator", "Unexpected authenticator XML")
+    attrs = stock[0][1]
+    require(attrs.get("android:accountType") == ORIGINAL, "Unexpected original account type")
+    expected = {**attrs, "android:accountType": CLONE}
+    require(xml_elements(clone, path) == [("account-authenticator", expected)],
+            "The clone must have a separate Android account type")
+    print("Verified independent Android account type")
+
+
 def payload(apk):
     with zipfile.ZipFile(apk) as archive:
         return {
@@ -79,7 +91,8 @@ if __name__ == "__main__":
     parser.add_argument("original", type=Path)
     parser.add_argument("clone", type=Path)
     args = parser.parse_args()
-    inspect_manifest(manifest(args.original), manifest(args.clone))
+    inspect_manifest(xml_elements(args.original), xml_elements(args.clone))
+    inspect_authenticator(args.original, args.clone)
     original = payload(args.original)
     require(sum(name.endswith(".dex") for name in original) == 15, "Unexpected DEX count")
     require(original == payload(args.clone), "DEX or native library changed")

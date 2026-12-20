@@ -83,5 +83,12 @@ val cloneMeituPatch = patch(
             packageMetadata.versionCode != CODE.toString()
         ) throw PatchException("Select the original Meitu $VERSION ($CODE) APK.")
         resourceXml("AndroidManifest.xml").use { cloneManifest(it.root) }
+        resourceXml("r/D5r.xml").use { xml ->
+            val auth = xml.root
+            if (auth.tag != "account-authenticator" || auth.attribute("android:accountType") != ORIGINAL) {
+                throw PatchException("Unexpected Android account configuration in this Meitu APK.")
+            }
+            auth.setAttribute("android:accountType", CLONE)
+        }
     }
 }
