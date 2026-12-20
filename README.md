@@ -4,11 +4,17 @@ Patch untuk Morphe ini memasang **Meitu Clone** di profil Android utama bersama 
 
 ## Cara pasang
 
-1. Dari HP, buka [Tambahkan sumber ke Morphe Manager](https://morphe.software/add-source?github=azkiabenington/meitu-morphe-patches). Jika tautan tidak membuka Manager, tambahkan `https://github.com/azkiabenington/meitu-morphe-patches` sebagai sumber jarak jauh. Alternatifnya, unduh [bundle .mpp](https://github.com/azkiabenington/meitu-morphe-patches/releases/download/v1.0.0/patches-1.0.0.mpp) dan impor sebagai sumber lokal.
+1. Dari HP, buka [Tambahkan sumber ke Morphe Manager](https://morphe.software/add-source?github=azkiabenington/meitu-morphe-patches). Jika tautan tidak membuka Manager, tambahkan `https://github.com/azkiabenington/meitu-morphe-patches` sebagai sumber jarak jauh. Alternatifnya, unduh [bundle .mpp](https://github.com/azkiabenington/meitu-morphe-patches/releases/download/v1.0.1/patches-1.0.1.mpp) dan impor sebagai sumber lokal.
 2. Gunakan Morphe Manager dengan Patcher 2.9.0. Pilih APK Meitu asli versi **12.5.0** (120500, ARM64, Android 8 atau lebih baru) dari penyimpanan lokal.
 3. Pilih **Clone Meitu** saja, lalu jalankan patch. Pasang hasilnya di profil utama. Jika diminta mencopot Meitu asli, batalkan dan periksa pilihan patch.
 4. Buka **Meitu Clone**. Berikan akses ke foto yang ingin diedit. Coba buka satu foto dan simpan hasilnya sebagai salinan.
 5. Masuk melalui metode yang sudah terhubung ke akun Anda. Bila ada pilihan email atau nomor HP yang sudah tertaut, gunakan itu jika login pihak ketiga gagal.
+
+## Pembaruan v1.0.1
+
+Versi 1.0.0 masih mendaftarkan jenis akun Android yang sama dengan Meitu asli. Versi 1.0.1 menggunakan `com.mt.mtxx.mtxx.clone` untuk atribut `android:accountType` milik klon. Dampaknya terhadap login email belum terkonfirmasi.
+
+Untuk memperbarui klon, jalankan patch pada APK Meitu asli dan gunakan kunci penandatanganan yang sama dengan klon sebelumnya. Jika Android menolak pembaruan, periksa kuncinya sebelum menghapus aplikasi atau data apa pun.
 
 ## Batasan
 
@@ -28,4 +34,4 @@ Untuk membangun bundle dengan JDK 21, jalankan `./gradlew :patches:buildAndroid`
 python tools/verify_clone.py meitu-original.apk meitu-clone.apk
 ```
 
-Skrip memeriksa manifest dan membandingkan SHA-256 seluruh file DEX dan pustaka native. Repositori ini hanya mendistribusikan patch. Proyek independen ini tidak berafiliasi dengan Meitu atau Morphe.
+Skrip memeriksa manifest, jenis akun Android, dan SHA-256 seluruh file DEX serta pustaka native. Repositori ini hanya mendistribusikan patch. Proyek independen ini tidak berafiliasi dengan Meitu atau Morphe.
