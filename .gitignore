@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.apk
+*.apks
+*.xapk
+*.apkm
+*.mpp
+*.jks
+*.keystore
+*.log
+*.pem
+*.key
+*.idsig
